@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: false
+overrides:
+  # vitest's vite peer range still accepts unpatched 7.x (AIKIDO-2026-137384)
+  "vite@<7.3.8": "^7.3.8"

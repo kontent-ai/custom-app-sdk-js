@@ -16,8 +16,8 @@ import {
 } from "./iframeSchema";
 import { matchesSchema } from "./matchesSchema";
 
-export { PublishingState, VariantCompletionStatus };
 export type { SerializedListingFilter, Uuid };
+export { PublishingState, VariantCompletionStatus };
 
 export enum ErrorCode {
   UnknownMessage = "unknown-message",
