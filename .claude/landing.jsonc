@@ -14,7 +14,8 @@
         "fingerprint": "node -p \"require('./package.json').version\""
       },
       "deployed": "git fetch -q --tags origin && git rev-list -n 1 \"$(npm view @kontent-ai/custom-app-sdk version)\"",
-      "health": "sleep 20 && gh run watch --exit-status \"$(gh run list --workflow release.yml -L 1 --json databaseId -q '.[0].databaseId')\" && npm view \"@kontent-ai/custom-app-sdk@$(node -p \"require('./package.json').version\")\" version",
+      // The registry serves a just-published version minutes after the publish succeeds.
+      "health": "sleep 20 && gh run watch --exit-status \"$(gh run list --workflow release.yml -L 1 --json databaseId -q '.[0].databaseId')\" && v=$(node -p \"require('./package.json').version\") && for i in $(seq 40); do npm view --prefer-online \"@kontent-ai/custom-app-sdk@$v\" version 2>/dev/null | grep -qx \"$v\" && exit 0; sleep 15; done; echo \"@kontent-ai/custom-app-sdk@$v not on npm after 10 minutes\" >&2; exit 1",
       "approval": "required"
     }
   ]
