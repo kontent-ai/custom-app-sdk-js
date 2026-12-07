@@ -13,9 +13,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
-          version: 10
+          version: 11
       - name: Use Node.js from .nvmrc file
         uses: actions/setup-node@v6
         with:
