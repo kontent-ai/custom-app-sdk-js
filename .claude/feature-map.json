@@ -1,0 +1,36 @@
+{
+  "features": [
+    {
+      "id": "get-context",
+      "label": "Reading the custom app context",
+      "purpose": "Lets a custom app ask the Kontent.ai web app once which page it runs on and that page's properties, such as the environment, user and current content item.",
+      "areas": ["public-api", "sdk-functions", "contexts", "iframe-messenger", "message-schema"],
+      "entryPoints": [{ "kind": "api", "name": "getCustomAppContext()" }]
+    },
+    {
+      "id": "observe-context",
+      "label": "Watching context changes",
+      "purpose": "Calls back the custom app whenever the properties of its current page change, until it unsubscribes, and reports an outdated context when the page changed in between.",
+      "areas": ["public-api", "sdk-functions", "contexts", "iframe-messenger", "message-schema"],
+      "entryPoints": [{ "kind": "api", "name": "observeCustomAppContext(callback)" }]
+    },
+    {
+      "id": "popup-size",
+      "label": "Resizing the popup",
+      "purpose": "Lets a custom app opened in a popup set its width and height in pixels or percent.",
+      "areas": ["public-api", "sdk-functions", "iframe-messenger", "message-schema"],
+      "entryPoints": [{ "kind": "api", "name": "setPopupSize(width, height)" }]
+    },
+    {
+      "id": "context-types",
+      "label": "Page context types",
+      "purpose": "Typed context variants per page (item editor and listing, content type, snippet and taxonomy editors and listings, other) that a custom app narrows on to read only the properties that page has.",
+      "areas": ["public-api", "contexts", "message-schema"],
+      "entryPoints": [{ "kind": "api", "name": "CustomAppContext and CustomApp<Page>Context types" }]
+    }
+  ],
+  "edges": [
+    { "from": "get-context", "to": "context-types", "label": "returns a context typed by" },
+    { "from": "observe-context", "to": "context-types", "label": "delivers updates typed by" }
+  ]
+}
