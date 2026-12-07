@@ -8,7 +8,7 @@
     {
       // Publishing a GitHub release triggers .github/workflows/release.yml, which runs pnpm publish.
       "name": "release",
-      "run": "v=$(node -p \"require('./package.json').version\") && { gh release view \"$v\" >/dev/null 2>&1 || gh release create \"$v\" --target \"$(git rev-parse HEAD)\" --title \"$v\" --generate-notes $(case \"$v\" in *-*) echo --prerelease;; esac); }",
+      "run": "v=$(node -p \"require('./package.json').version\") && { gh release view \"$v\" >/dev/null 2>&1 || gh release create \"$v\" --target \"$(git rev-parse HEAD)\" --title \"$v\" --generate-notes $(case \"$v\" in (*-*) echo --prerelease;; esac); }",
       "when": {
         "paths": ["package.json"],
         "fingerprint": "node -p \"require('./package.json').version\""
