@@ -1,0 +1,18 @@
+{
+  // Minor bumps of zod raise the floor consumers must install, so they stay a report.
+  "autoUpgrade": ["lockfile", "patch"],
+  "minReleaseAgeDays": 7,
+  "schedule": "0 6 * * 1",
+  "majors": "task",
+  "pinned": {},
+  "ignored": [],
+  "snoozed": {},
+  "watch": ["zod"],
+  "tasks": {
+    "lane": "deps",
+    "skill": "deps",
+    "permissions": "deps",
+    "fix": { "workflow": "quick", "model": "sonnet" },
+    "major": { "workflow": "designed", "model": "opus" }
+  }
+}

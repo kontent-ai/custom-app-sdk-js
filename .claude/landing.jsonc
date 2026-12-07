@@ -1,0 +1,21 @@
+{
+  "branch": "main",
+  "remote": "origin",
+  "requirePushApproval": false,
+  "setup": ["pnpm install --frozen-lockfile"],
+  "checks": ["pnpm run format-check", "pnpm run test", "pnpm run build"],
+  "targets": [
+    {
+      // Publishing a GitHub release triggers .github/workflows/release.yml, which runs pnpm publish.
+      "name": "release",
+      "run": "v=$(node -p \"require('./package.json').version\") && { gh release view \"$v\" >/dev/null 2>&1 || gh release create \"$v\" --target \"$(git rev-parse HEAD)\" --title \"$v\" --generate-notes $(case \"$v\" in *-*) echo --prerelease;; esac); }",
+      "when": {
+        "paths": ["package.json"],
+        "fingerprint": "node -p \"require('./package.json').version\""
+      },
+      "deployed": "git fetch -q --tags origin && git rev-list -n 1 \"$(npm view @kontent-ai/custom-app-sdk version)\"",
+      "health": "sleep 20 && gh run watch --exit-status \"$(gh run list --workflow release.yml -L 1 --json databaseId -q '.[0].databaseId')\" && npm view \"@kontent-ai/custom-app-sdk@$(node -p \"require('./package.json').version\")\" version",
+      "approval": "required"
+    }
+  ]
+}

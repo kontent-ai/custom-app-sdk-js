@@ -1,0 +1,60 @@
+{
+  "nodes": [
+    {
+      "id": "public-api",
+      "label": "Public API",
+      "role": "Package entry point re-exporting the SDK functions, enums and context types",
+      "paths": ["src/index.ts"]
+    },
+    {
+      "id": "sdk-functions",
+      "label": "SDK functions",
+      "role": "getCustomAppContext, observeCustomAppContext and setPopupSize with result and error mapping",
+      "paths": ["src/customAppSdk.ts"]
+    },
+    {
+      "id": "contexts",
+      "label": "Page contexts",
+      "role": "Typed per-page context variants and guards built from raw context properties, with type-level tests",
+      "badge": "type",
+      "paths": ["src/contexts.ts", "src/contexts.test-d.ts"]
+    },
+    {
+      "id": "host-messaging",
+      "label": "Host messaging",
+      "role": "postMessage protocol with the Kontent.ai web app hosting the custom app iframe",
+      "paths": []
+    },
+    {
+      "id": "iframe-messenger",
+      "label": "Iframe messenger",
+      "role": "Posts requests to window.parent, matches responses by request id and dispatches notifications",
+      "parent": "host-messaging",
+      "paths": ["src/iframeMessenger.ts", "src/createUuid.ts"]
+    },
+    {
+      "id": "message-schema",
+      "label": "Message schema",
+      "role": "Zod schemas for every versioned request, response and notification, plus validation helpers",
+      "parent": "host-messaging",
+      "paths": ["src/iframeSchema.ts", "src/matchesSchema.ts", "src/utilityTypes.ts"]
+    },
+    {
+      "id": "type-fixes",
+      "label": "Type fixes",
+      "role": "Ambient typings that make Object.entries, fromEntries and keys preserve key types",
+      "badge": "type",
+      "paths": ["src/types"]
+    }
+  ],
+  "edges": [
+    { "from": "public-api", "to": "sdk-functions", "label": "re-exports functions and enums" },
+    { "from": "public-api", "to": "contexts", "label": "re-exports context types" },
+    { "from": "sdk-functions", "to": "contexts", "label": "narrows raw context to page context" },
+    { "from": "sdk-functions", "to": "iframe-messenger", "label": "sends requests, subscribes to notifications" },
+    { "from": "sdk-functions", "to": "message-schema", "label": "validates responses" },
+    { "from": "contexts", "to": "message-schema", "label": "raw context property types" },
+    { "from": "iframe-messenger", "to": "message-schema", "label": "typed message shapes" },
+    { "from": "iframe-messenger", "to": "type-fixes", "label": "typed Object.entries and fromEntries" }
+  ]
+}
